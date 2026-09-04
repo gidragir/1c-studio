@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch"],
+      "description": "Позволяет запрашивать актуальную веб-документацию (LSP 3.17, tower-lsp, VS Code API, BSL синтаксис)"
+    },
+    "memory": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"],
+      "description": "Граф знаний для сохранения долговременного контекста по метаданным 1С и архитектурным решениям"
+    }
+  }
+}

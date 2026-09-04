@@ -1,0 +1,42 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch 1C-Studio Extension",
+      "type": "extensionHost",
+      "request": "launch",
+      "runtimeExecutable": "${execPath}",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}/client"
+      ],
+      "outFiles": [
+        "${workspaceFolder}/client/dist/**/*.js"
+      ],
+      "preLaunchTask": "mise: build:client"
+    },
+    {
+      "name": "Debug Rust LSP Server",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/target/debug/server.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "mise: build:server"
+    },
+    {
+      "name": "Debug Client Tests (Vitest)",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "./client", "test:unit"],
+      "cwd": "${workspaceFolder}/client",
+      "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Extension + Server (Debug Both)",
+      "configurations": ["Launch 1C-Studio Extension", "Debug Rust LSP Server"]
+    }
+  ]
+}

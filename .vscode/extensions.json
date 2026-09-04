@@ -1,0 +1,22 @@
+{
+  "recommendations": [
+    // --- Rust Stack ---
+    "rust-lang.rust-analyzer",
+    "vadimcn.vscode-lldb",
+    "fill-labs.dependi",
+    "tamasfe.even-better-toml",
+
+    // --- TypeScript & VS Code Client Stack ---
+    "biomejs.biome",
+    "vitest.explorer",
+    "yoavbls.pretty-ts-errors",
+    "connor4312.esbuild-problem-matchers",
+
+    // --- Project Formats, Tasks & Agent Configs ---
+    "hverlin.mise-vscode",
+    "christian-kohler.path-intellisense",
+    "redhat.vscode-xml",
+    "redhat.vscode-yaml",
+    "editorconfig.editorconfig"
+  ]
+}

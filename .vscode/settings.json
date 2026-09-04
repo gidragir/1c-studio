@@ -1,0 +1,80 @@
+{
+  // --- Редактор и базовое форматирование ---
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "biomejs.biome",
+  "editor.codeActionsOnSave": {
+    "source.organizeImports.biome": "explicit",
+    "quickfix.biome": "explicit"
+  },
+  "files.encoding": "utf8",
+  "files.eol": "\n",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+
+  // --- Форматирование по языкам ---
+  "[rust]": {
+    "editor.defaultFormatter": "rust-lang.rust-analyzer",
+    "editor.formatOnSave": true
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "biomejs.biome",
+    "editor.formatOnSave": true
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "biomejs.biome",
+    "editor.formatOnSave": true
+  },
+  "[json]": {
+    "editor.defaultFormatter": "biomejs.biome",
+    "editor.formatOnSave": true
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "biomejs.biome",
+    "editor.formatOnSave": true
+  },
+  "[toml]": {
+    "editor.defaultFormatter": "tamasfe.even-better-toml",
+    "editor.formatOnSave": true
+  },
+  "[xml]": {
+    "editor.defaultFormatter": "redhat.vscode-xml",
+    "editor.formatOnSave": true
+  },
+
+  // --- Настройки Rust Analyzer ---
+  "rust-analyzer.check.command": "clippy",
+  "rust-analyzer.checkOnSave": true,
+  "rust-analyzer.cargo.buildScripts.enable": true,
+  "rust-analyzer.procMacro.enable": true,
+  "rust-analyzer.inlayHints.typeHints.enable": true,
+  "rust-analyzer.inlayHints.parameterHints.enable": true,
+  "rust-analyzer.inlayHints.chainingHints.enable": true,
+
+  // --- Ассоциации файлов (1C Domain) ---
+  "files.associations": {
+    "*.bsl": "bsl",
+    "*.os": "bsl",
+    "*.mdo": "xml",
+    "Configuration.xml": "xml"
+  },
+
+  // --- Производительность и исключения вотчера ---
+  "files.watcherExclude": {
+    "**/target/**": true,
+    "**/client/dist/**": true,
+    "**/node_modules/**": true,
+    "**/.git/objects/**": true,
+    "**/.references/**": true
+  },
+  "search.exclude": {
+    "**/target": true,
+    "**/client/dist": true,
+    "**/node_modules": true,
+    "**/.references": true
+  },
+
+  // --- TypeScript & Vitest ---
+  "typescript.tsdk": "client/node_modules/typescript/lib",
+  "typescript.preferences.importModuleSpecifier": "non-relative",
+  "vitest.enable": true
+}

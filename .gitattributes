@@ -1,0 +1,34 @@
+# ==============================================================================
+# Git Attributes configuration for 1C-Studio (Cross-platform LF normalization)
+# ==============================================================================
+
+# Автоматическая нормализация всех текстовых файлов к LF
+* text=auto eol=lf
+
+# Исходный код Rust & TypeScript
+*.rs text eol=lf
+*.ts text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+
+# Форматы данных и конфигураций
+*.json text eol=lf
+*.toml text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+
+# Доменные форматы 1C:Enterprise
+*.bsl text eol=lf
+*.os text eol=lf
+*.xml text eol=lf
+*.mdo text eol=lf
+
+# Бинарные файлы
+*.exe binary
+*.dll binary
+*.so binary
+*.dylib binary
+*.png binary
+*.jpg binary
+*.webp binary

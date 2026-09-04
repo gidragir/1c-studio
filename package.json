@@ -1,0 +1,9 @@
+{
+  "name": "1c-studio-root",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm --filter client build",
+    "test": "pnpm --filter client test"
+  }
+}

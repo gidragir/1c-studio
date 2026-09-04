@@ -1,0 +1,116 @@
+[tools]
+biome = "latest"
+node = "lts"
+pnpm = "latest"
+rust = "stable"
+uv = "latest"
+
+[env]
+RUST_LOG = "info"
+RUST_BACKTRACE = "1"
+CARGO_TERM_COLOR = "always"
+
+# ==========================================
+# Tasks
+# ==========================================
+
+[tasks.setup]
+description = "Install dependencies and verify toolchains"
+run = """
+echo "=== Installing Node & Rust dependencies ==="
+pnpm install
+cargo check --workspace
+"""
+
+# --- Build tasks ---
+
+[tasks."build:server"]
+description = "Build Rust backend in debug mode"
+run = "cargo build --workspace"
+
+[tasks."build:server:release"]
+description = "Build Rust backend in release mode"
+run = "cargo build --workspace --release"
+
+[tasks."build:client"]
+description = "Build VS Code extension bundle"
+run = "pnpm --filter ./client build"
+
+[tasks.build]
+description = "Build all (server & client)"
+depends = ["build:server", "build:client"]
+
+# --- Dev tasks ---
+
+[tasks."dev:server"]
+description = "Watch and check Rust backend"
+run = "cargo watch -x check"
+
+[tasks."dev:client"]
+description = "Watch and build VS Code extension"
+run = "pnpm --filter ./client dev"
+
+[tasks.dev]
+description = "Run development mode for client and server"
+run = "echo 'Open VS Code and press F5 to launch extension host, or run dev:client / dev:server separately'"
+
+# --- Test & Lint tasks ---
+
+[tasks."test:server"]
+description = "Run Rust unit and integration tests"
+run = "cargo test --workspace"
+
+[tasks."test:client"]
+description = "Run VS Code extension tests"
+run = "pnpm --filter ./client test"
+
+[tasks.test]
+description = "Run all tests"
+depends = ["test:server", "test:client"]
+
+[tasks."test:coverage"]
+description = "Run test coverage for client and server"
+run = """
+pnpm --filter ./client test:coverage
+"""
+
+[tasks."lint:server"]
+description = "Lint Rust code with Clippy"
+run = "cargo clippy --workspace -- -D warnings"
+
+[tasks."lint:client"]
+description = "Lint TypeScript code"
+run = "pnpm --filter ./client lint"
+
+[tasks.lint]
+description = "Run all linters"
+depends = ["lint:server", "lint:client"]
+
+[tasks.audit]
+description = "Audit dependencies and code health"
+run = """
+pnpm audit
+cargo check --workspace
+"""
+
+[tasks.format]
+description = "Format all codebase"
+run = """
+cargo fmt --all
+pnpm --filter ./client format
+"""
+
+[tasks.clean]
+description = "Clean build artifacts"
+run = """
+cargo clean
+pnpm --filter ./client clean
+"""
+
+# --- Reference contexts ---
+
+[tasks."references:fetch"]
+description = "Fetch reference repositories and generate compact Repomix dumps"
+run = "node scripts/fetch-references.ts"
+
+

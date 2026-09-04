@@ -1,0 +1,97 @@
+{
+  "name": "1c-studio",
+  "displayName": "1C-Studio",
+  "description": "High-performance 1C:Enterprise IDE extension powered by Rust and LSP",
+  "version": "0.1.0",
+  "publisher": "1c-studio",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Programming Languages", "Linters", "Formatters"],
+  "main": "./dist/extension.js",
+  "activationEvents": ["onLanguage:bsl", "onLanguage:os", "workspaceContains:**/Configuration.xml"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "bsl",
+        "aliases": ["1C (BSL)", "bsl"],
+        "extensions": [".bsl", ".os"],
+        "configuration": "./syntaxes/bsl-language-configuration.json"
+      },
+      {
+        "id": "1c-query",
+        "aliases": ["1C Query", "1c-query", "sdbl"],
+        "extensions": [".query", ".sdbl", ".bsl-query"],
+        "configuration": "./syntaxes/1c-query-language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "bsl",
+        "scopeName": "source.bsl",
+        "path": "./syntaxes/bsl.tmLanguage.json"
+      },
+      {
+        "language": "1c-query",
+        "scopeName": "source.1c-query",
+        "path": "./syntaxes/1c-query.tmLanguage.json"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "1c-studio-explorer",
+          "title": "1C-Studio",
+          "icon": "$(project)"
+        }
+      ]
+    },
+    "views": {
+      "1c-studio-explorer": [
+        {
+          "id": "1c-studio.metadataExplorer",
+          "name": "Metadata Tree"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "1c-studio.restartServer",
+        "title": "1C-Studio: Restart Language Server"
+      },
+      {
+        "command": "1c-studio.refreshMetadata",
+        "title": "1C-Studio: Refresh Metadata"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run build",
+    "build": "tsx esbuild.ts --production",
+    "dev": "tsx esbuild.ts --watch",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest",
+    "test:e2e": "vscode-test",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "tsc --noEmit && biome lint .",
+    "format": "biome format --write .",
+    "check": "biome check --write .",
+    "clean": "tsx -e \"import fs from 'fs'; fs.rmSync('dist', { recursive: true, force: true });\""
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "1.9.4",
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vitest/coverage-v8": "^4.1.11",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.4.1",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^4.1.11"
+  }
+}

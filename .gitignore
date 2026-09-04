@@ -1,0 +1,36 @@
+# Rust build artifacts
+target/
+**/*.rs.bk
+Cargo.lock
+
+# Node.js & pnpm
+node_modules/
+dist/
+client/dist/
+.pnpm-store/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment & Host-specific Overrides
+mise.local.toml
+.env
+.env.local
+.env.*.local
+
+# IDE & OS specific
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Reference dumps temp folder
+.references/.tmp/
+

@@ -1,0 +1,6 @@
+packages:
+  - 'client'
+
+allowBuilds:
+  '@biomejs/biome': true
+  esbuild: true

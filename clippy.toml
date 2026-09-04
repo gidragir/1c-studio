@@ -1,0 +1,9 @@
+# Clippy configuration for 1C-Studio
+cognitive-complexity-threshold = 25
+too-many-lines-threshold = 400
+too-many-arguments-threshold = 8
+type-complexity-threshold = 250
+single-char-binding-names-threshold = 4
+doc-valid-idents = ["1C", "BSL", "LSP", "AST", "UTF-8"]
+avoid-breaking-exported-api = true
+msrv = "1.80.0"
