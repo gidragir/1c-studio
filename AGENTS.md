@@ -35,6 +35,9 @@
    - Любые ручные настройки (`serverPath`, `javaPath`, `jarPath`) допустимы только как опциональные оверрайды для опытных пользователей.
    - Длительные операции (скачивание, распаковка) обязаны отображать понятный прогресс в статус-баре и канале вывода.
 
+6. **Актуальность документации (Docs-as-Code):**
+   - При принятии важных архитектурных решений, изменениях логики или успешном завершении ключевых этапов (milestones), ИИ-ассистент **обязан проактивно предлагать пользователю обновить ключевые markdown-файлы проекта**: корневой `AGENTS.md`, ADR в `docs/adr/` и затронутые спецификации в `specs/`.
+
 ---
 
 ## 2. Архитектура и структура проекта (Project Map)
@@ -135,6 +138,7 @@
 - [tests/fixtures/bsl/sample_en.bsl](file:///d:/personal/1c-studio/tests/fixtures/bsl/sample_en.bsl) — Модуль BSL на английском языке.
 - [tests/fixtures/bsl/utf8_bom.bsl](file:///d:/personal/1c-studio/tests/fixtures/bsl/utf8_bom.bsl) — Модуль с BOM-маркером кодировки.
 - [tests/fixtures/xml/Configuration.xml](file:///d:/personal/1c-studio/tests/fixtures/xml/Configuration.xml) — Фрагмент файла выгрузки конфигурации 1С.
+- [tests/fixtures/edt/simple_project/](file:///d:/personal/1c-studio/tests/fixtures/edt/simple_project/) — Минимальный проект 1C:EDT (сформированный через `vrunner` + `1cedtcli`) для тестов парсера.
 
 ### 2.7. Справочные контексты ([.references/](file:///d:/personal/1c-studio/.references))
 Компактные репомикс-дампы ключевых проектов экосистемы 1C для быстрого поиска решений и паттернов:
