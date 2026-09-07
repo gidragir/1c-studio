@@ -1,4 +1,4 @@
-import type { ConfigurationMetadataTree, MetadataItem } from '../protocol/metadata';
+import type { ConfigurationMetadataTree, MetadataItem } from '@/protocol/metadata';
 
 export interface TreeItemModel {
   id?: string;

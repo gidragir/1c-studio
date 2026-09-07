@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ConfigurationMetadataTree } from '../protocol/metadata';
+import type { ConfigurationMetadataTree } from '@/protocol/metadata';
 import { MetadataTreeProvider } from './MetadataTreeProvider';
 
 describe('MetadataTreeProvider', () => {

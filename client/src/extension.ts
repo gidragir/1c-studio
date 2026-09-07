@@ -2,16 +2,22 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as vscode from 'vscode';
 import {
+  type Executable,
   LanguageClient,
   type LanguageClientOptions,
   type ServerOptions,
-  TransportKind,
 } from 'vscode-languageclient/node';
+import { BslJavaLanguageServerProvider } from '@/lsp/BslJavaLanguageServerProvider';
+import { BslServerDownloader } from '@/lsp/BslServerDownloader';
+import { FilteredOutputChannel } from '@/lsp/FilteredOutputChannel';
+import { JavaRuntimeLocator } from '@/lsp/JavaRuntimeLocator';
+import { LanguageServerController } from '@/lsp/LanguageServerController';
+import type { LanguageServerSettings } from '@/lsp/types';
 
-let client: LanguageClient | undefined;
+let controller: LanguageServerController | undefined;
 
 /**
- * Ищет исполняемый файл Rust LSP-сервера по списку вероятных путей.
+ * Ищет исполняемый файл Rust Core Engine по списку вероятных путей.
  */
 export function resolveServerBinary(context: vscode.ExtensionContext): string | undefined {
   const serverBinary = process.platform === 'win32' ? 'server.exe' : 'server';
@@ -56,64 +62,114 @@ export function resolveServerBinary(context: vscode.ExtensionContext): string | 
 }
 
 export async function activate(context: vscode.ExtensionContext) {
-  const outputChannel = vscode.window.createOutputChannel('1C-Studio');
+  const rawOutputChannel = vscode.window.createOutputChannel('1C-Studio');
+  const outputChannel = new FilteredOutputChannel(rawOutputChannel);
+  context.subscriptions.push(rawOutputChannel);
   outputChannel.appendLine('Activating 1C-Studio extension...');
 
-  const serverPath = resolveServerBinary(context);
+  // Чтение настроек Language Server
+  const lspConfig = vscode.workspace.getConfiguration('1c-studio.languageServer');
+  const settings: LanguageServerSettings = {
+    enabled: lspConfig.get<boolean>('enabled', true),
+    backend: lspConfig.get<'bsl-language-server' | 'native-rust'>('backend', 'bsl-language-server'),
+    serverPath: lspConfig.get<string>('serverPath') || undefined,
+    javaPath: lspConfig.get<string>('javaPath') || undefined,
+    language: lspConfig.get<'ru' | 'en'>('language', 'ru'),
+    configurationPath: lspConfig.get<string>('configurationPath') || undefined,
+    jvmArgs: lspConfig.get<string[]>('jvmArgs', [
+      '-Xmx512m',
+      '-Djava.awt.headless=true',
+      '-XX:+TieredCompilation',
+      '-XX:+IgnoreUnrecognizedVMOptions',
+      '--sun-misc-unsafe-memory-access=allow',
+    ]),
+    traceServer: 'off',
+  };
 
-  if (!serverPath) {
-    const msg = '1C-Studio: Исполняемый файл LSP-сервера не найден. Требуется сборка бэкенда.';
-    outputChannel.appendLine(`[ERROR] ${msg}`);
-
-    vscode.window.showErrorMessage(msg, 'Собрать сервер (mise)').then((action) => {
-      if (action === 'Собрать сервер (mise)') {
-        vscode.commands.executeCommand('workbench.action.tasks.runTask', 'mise: build:server');
-      }
-    });
-    return;
+  // Каталог кэша хранилища расширения
+  const storagePath = context.globalStorageUri.fsPath;
+  if (!fs.existsSync(storagePath)) {
+    fs.mkdirSync(storagePath, { recursive: true });
   }
 
-  outputChannel.appendLine(`Resolved language server binary: ${serverPath}`);
+  const javaLocator = new JavaRuntimeLocator();
+  const downloader = new BslServerDownloader({
+    storagePath,
+    onProgress: (msg) => {
+      outputChannel.appendLine(`[BslDownloader] ${msg}`);
+      vscode.window.setStatusBarMessage(`1C-Studio: ${msg}`, 4000);
+    },
+  });
 
-  const serverOptions: ServerOptions = {
-    run: {
-      command: serverPath,
-      transport: TransportKind.stdio,
-    },
-    debug: {
-      command: serverPath,
-      transport: TransportKind.stdio,
-    },
-  };
-
-  const clientOptions: LanguageClientOptions = {
-    documentSelector: [
-      { scheme: 'file', language: 'bsl' },
-      { scheme: 'file', language: 'os' },
-    ],
-    synchronize: {
-      fileEvents: vscode.workspace.createFileSystemWatcher('**/*.{bsl,os,xml,mdo}'),
-    },
+  const provider = new BslJavaLanguageServerProvider({
+    settings,
+    javaLocator,
+    downloader,
     outputChannel,
-  };
+    storagePath,
+    createLanguageClient: (opts) => {
+      const executable: Executable = {
+        command: opts.command,
+        args: opts.args,
+      };
 
-  client = new LanguageClient(
-    '1c-studio-lsp',
-    '1C-Studio Language Server',
-    serverOptions,
-    clientOptions
-  );
+      const serverOptions: ServerOptions = {
+        run: executable,
+        debug: executable,
+      };
 
-  await client.start();
-  outputChannel.appendLine('1C-Studio Language Client successfully started.');
+      const clientOptions: LanguageClientOptions = {
+        documentSelector: [
+          { scheme: 'file', language: 'bsl' },
+          { scheme: 'file', language: 'os' },
+        ],
+        synchronize: {
+          fileEvents: vscode.workspace.createFileSystemWatcher('**/*.{bsl,os,xml,mdo}'),
+        },
+        outputChannel: opts.outputChannel as unknown as vscode.LogOutputChannel,
+      };
+
+      return new LanguageClient(
+        'bsl-language-server',
+        'BSL Language Server',
+        serverOptions,
+        clientOptions
+      );
+    },
+  });
+
+  controller = new LanguageServerController({
+    provider,
+    settings,
+    outputChannel,
+    showWarningMessage: async (msg, ...actions) => {
+      const selected = await vscode.window.showWarningMessage(msg, ...actions);
+      if (selected === 'Настройки') {
+        vscode.commands.executeCommand('workbench.action.openSettings', '1c-studio.languageServer');
+      }
+      return selected;
+    },
+  });
+
+  outputChannel.appendLine('Starting Language Server Controller...');
+  const startResult = await controller.start();
+
+  if (startResult.ok) {
+    outputChannel.appendLine('Language Server Controller started successfully.');
+  } else {
+    outputChannel.appendLine(
+      `Language Server Controller start failed: ${startResult.error.message}`
+    );
+  }
 
   context.subscriptions.push(
     vscode.commands.registerCommand('1c-studio.restartServer', async () => {
       outputChannel.appendLine('Restarting Language Server...');
-      if (client) {
-        await client.stop();
-        await client.start();
-        vscode.window.showInformationMessage('1C-Studio: Language Server перезапущен');
+      if (controller) {
+        const restartRes = await controller.restart();
+        if (restartRes.ok) {
+          vscode.window.showInformationMessage('1C-Studio: Language Server перезапущен');
+        }
       }
     }),
     vscode.commands.registerCommand('1c-studio.refreshMetadata', () => {
@@ -123,9 +179,9 @@ export async function activate(context: vscode.ExtensionContext) {
   );
 }
 
-export function deactivate(): Thenable<void> | undefined {
-  if (!client) {
-    return undefined;
+export async function deactivate(): Promise<void> {
+  if (controller) {
+    await controller.dispose();
+    controller = undefined;
   }
-  return client.stop();
 }

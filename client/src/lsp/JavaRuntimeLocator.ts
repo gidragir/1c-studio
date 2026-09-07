@@ -18,7 +18,11 @@ export class JavaRuntimeLocator {
     this.fileExists = options?.fileExists ?? ((p: string) => fs.existsSync(p));
   }
 
-  public findJavaExecutable(): string | null {
+  public findJavaExecutable(customPath?: string): string | null {
+    if (customPath && this.fileExists(customPath)) {
+      return customPath;
+    }
+
     const p = this.platform === 'win32' ? path.win32 : path.posix;
     const javaBinName = this.platform === 'win32' ? 'java.exe' : 'java';
 
