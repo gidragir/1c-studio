@@ -104,7 +104,7 @@ pnpm --filter ./client format
 description = "Clean build artifacts"
 run = """
 cargo clean
-pnpm --filter ./client clean
+pnpm --filter ./client run clean
 """
 
 # --- Reference contexts ---

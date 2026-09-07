@@ -7,21 +7,43 @@
   "engines": {
     "vscode": "^1.90.0"
   },
-  "categories": ["Programming Languages", "Linters", "Formatters"],
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Formatters"
+  ],
   "main": "./dist/extension.js",
-  "activationEvents": ["onLanguage:bsl", "onLanguage:os", "workspaceContains:**/Configuration.xml"],
+  "activationEvents": [
+    "onLanguage:bsl",
+    "onLanguage:os",
+    "workspaceContains:**/Configuration.xml"
+  ],
   "contributes": {
     "languages": [
       {
         "id": "bsl",
-        "aliases": ["1C (BSL)", "bsl"],
-        "extensions": [".bsl", ".os"],
+        "aliases": [
+          "1C (BSL)",
+          "bsl"
+        ],
+        "extensions": [
+          ".bsl",
+          ".os"
+        ],
         "configuration": "./syntaxes/bsl-language-configuration.json"
       },
       {
         "id": "1c-query",
-        "aliases": ["1C Query", "1c-query", "sdbl"],
-        "extensions": [".query", ".sdbl", ".bsl-query"],
+        "aliases": [
+          "1C Query",
+          "1c-query",
+          "sdbl"
+        ],
+        "extensions": [
+          ".query",
+          ".sdbl",
+          ".bsl-query"
+        ],
         "configuration": "./syntaxes/1c-query-language-configuration.json"
       }
     ],
@@ -35,6 +57,16 @@
         "language": "1c-query",
         "scopeName": "source.1c-query",
         "path": "./syntaxes/1c-query.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "bsl",
+        "path": "./snippets/snippets.json"
+      },
+      {
+        "language": "os",
+        "path": "./snippets/snippets.json"
       }
     ],
     "viewsContainers": {
@@ -63,12 +95,74 @@
         "command": "1c-studio.refreshMetadata",
         "title": "1C-Studio: Refresh Metadata"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "1C-Studio",
+      "properties": {
+        "1c-studio.languageServer.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Включить языковой сервер BSL для автодополнения и диагностики"
+        },
+        "1c-studio.languageServer.backend": {
+          "type": "string",
+          "enum": [
+            "bsl-language-server",
+            "native-rust"
+          ],
+          "default": "bsl-language-server",
+          "description": "Используемый бэкенд языкового сервера"
+        },
+        "1c-studio.languageServer.serverPath": {
+          "type": "string",
+          "default": "",
+          "description": "Пользовательский путь к исполняемому файлу bsl-language-server (exe/бинарник)"
+        },
+        "1c-studio.languageServer.javaPath": {
+          "type": "string",
+          "default": "",
+          "description": "Пользовательский путь к исполняемому файлу java"
+        },
+        "1c-studio.languageServer.jarPath": {
+          "type": "string",
+          "default": "",
+          "description": "Пользовательский путь к bsl-language-server.jar"
+        },
+        "1c-studio.languageServer.jvmArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "-Xmx512m",
+            "-Djava.awt.headless=true",
+            "-XX:+TieredCompilation",
+            "-XX:+IgnoreUnrecognizedVMOptions",
+            "--sun-misc-unsafe-memory-access=allow"
+          ],
+          "description": "Параметры запуска виртуальной машины Java"
+        },
+        "1c-studio.languageServer.language": {
+          "type": "string",
+          "enum": [
+            "ru",
+            "en"
+          ],
+          "default": "ru",
+          "description": "Язык интерфейса и контекстной подсказки BSL (ru/en)"
+        },
+        "1c-studio.languageServer.configurationPath": {
+          "type": "string",
+          "default": "",
+          "description": "Пользовательский путь к файлу конфигурации .bsl-language-server.json"
+        }
+      }
+    }
   },
   "scripts": {
     "vscode:prepublish": "pnpm run build",
-    "build": "tsx esbuild.ts --production",
-    "dev": "tsx esbuild.ts --watch",
+    "build": "tsx build.ts --production",
+    "dev": "tsx build.ts --watch",
     "test:unit": "vitest run",
     "test:unit:watch": "vitest",
     "test:e2e": "vscode-test",
@@ -77,21 +171,21 @@
     "lint": "tsc --noEmit && biome lint .",
     "format": "biome format --write .",
     "check": "biome check --write .",
-    "clean": "tsx -e \"import fs from 'fs'; fs.rmSync('dist', { recursive: true, force: true });\""
+    "clean": "tsx -e \"import fs from 'fs'; fs.rmSync('dist', { recursive: true, force: true }); fs.rmSync('coverage', { recursive: true, force: true });\""
   },
   "dependencies": {
-    "vscode-languageclient": "^9.0.1"
+    "vscode-languageclient": "10.1.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "1.9.4",
-    "@types/node": "^22.0.0",
-    "@types/vscode": "^1.90.0",
-    "@vitest/coverage-v8": "^4.1.11",
-    "@vscode/test-cli": "^0.0.10",
-    "@vscode/test-electron": "^2.4.1",
-    "esbuild": "^0.25.0",
-    "tsx": "^4.19.0",
-    "typescript": "^5.7.0",
-    "vitest": "^4.1.11"
+    "@biomejs/biome": "2.5.12",
+    "@types/node": "26.4.1",
+    "@types/vscode": "1.136.0",
+    "@vitest/coverage-v8": "5.0.0",
+    "@vscode/test-cli": "0.0.15",
+    "@vscode/test-electron": "3.1.0",
+    "esbuild": "0.28.2",
+    "tsx": "4.23.13",
+    "typescript": "7.0.2",
+    "vitest": "5.0.0"
   }
 }

@@ -1,5 +1,6 @@
 {
-  "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
+  "root": true,
+  "$schema": "https://biomejs.dev/schemas/2.5.12/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -7,8 +8,7 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "include": ["**/*.ts", "**/*.json"],
-    "ignore": ["**/dist/**", "**/target/**", "**/node_modules/**", "**/*.vsix"]
+    "includes": ["**/*.ts", "**/*.json"]
   },
   "formatter": {
     "enabled": true,
@@ -28,7 +28,7 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "suspicious": {
         "noExplicitAny": "warn"
       },
@@ -36,5 +36,16 @@
         "noUnusedVariables": "error"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["**/dist/**", "**/target/**", "**/node_modules/**", "**/*.vsix"],
+      "linter": {
+        "enabled": false
+      },
+      "formatter": {
+        "enabled": false
+      }
+    }
+  ]
 }

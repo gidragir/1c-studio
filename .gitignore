@@ -1,17 +1,25 @@
 # Rust build artifacts
 target/
 **/*.rs.bk
-Cargo.lock
 
-# Node.js & pnpm
+# Node.js, pnpm & VS Code Extension
 node_modules/
 dist/
 client/dist/
 .pnpm-store/
+**/coverage/
+*.lcov
+*.lcov.info
+.nyc_output/
+.vitest/
+.vscode-test/
+*.vsix
+*.tsbuildinfo
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+*.log
 
 # Environment & Host-specific Overrides
 mise.local.toml
@@ -22,9 +30,14 @@ mise.local.toml
 # IDE & OS specific
 .DS_Store
 Thumbs.db
+[Tt]humbs.db
+Desktop.ini
+ehthumbs.db
 *.swp
 *.swo
 *~
+.idea/
+.fleet/
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
@@ -34,3 +47,4 @@ Thumbs.db
 # Reference dumps temp folder
 .references/.tmp/
 
+.bsl-language-server.json
