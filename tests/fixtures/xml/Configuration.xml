@@ -19,6 +19,7 @@
 			<ConfigurationExtensionCompatibilityMode>Version8_3_24</ConfigurationExtensionCompatibilityMode>
 			<DefaultRunMode>ManagedApplication</DefaultRunMode>
 			<CompatibilityMode>Version8_3_24</CompatibilityMode>
+			<ScriptVariant>Russian</ScriptVariant>
 		</Properties>
 		<ChildObjects>
 			<CommonModule>ОбщийМодульКлиент</CommonModule>

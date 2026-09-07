@@ -22,6 +22,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | [`001-initial-lsp-setup.md`](file:///d:/personal/1c-studio/specs/001-initial-lsp-setup.md) | Базовая инфраструктура LSP, кроссплатформенность и окружение тестирования | **Implemented** | 2026-09-04 | Server (Rust), Client (TS), Mise, Testing tools |
 | [`002-all-in-one-architecture.md`](file:///d:/personal/1c-studio/specs/002-all-in-one-architecture.md) | Архитектура All-in-One: скрещивание 7 проектов экосистемы 1С (BSL LS + Rust Core + UI Explorer + MCP) | **In Review** | 2026-09-04 | Полная архитектура проекта |
+| [`003-bsl-language-support.md`](file:///d:/personal/1c-studio/specs/003-bsl-language-support.md) | Языковая поддержка BSL: вшитая подсветка синтаксиса и интеграция `bsl-language-server` (MVP) | **Implemented** | 2026-09-07 | Client (TS: Syntax, LSP, Controller) |
 
 ---
 
