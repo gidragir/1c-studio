@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:DataProcessor xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="3701ab97-ffc9-400c-bd09-0c4f3c43b4a0">
+  <producedTypes>
+    <objectType typeId="19fef12f-d30e-4bca-a799-dec6634c7c61" valueTypeId="37a39b68-980c-4c6b-ad9d-4554364b92fb"/>
+    <managerType typeId="69653632-af8a-4077-9f89-f7bf3c53fcaf" valueTypeId="9f04e13f-9d0f-463d-bfeb-e3bc12c18b18"/>
+  </producedTypes>
+  <name>Обработка1</name>
+  <useStandardCommands>true</useStandardCommands>
+</mdclass:DataProcessor>

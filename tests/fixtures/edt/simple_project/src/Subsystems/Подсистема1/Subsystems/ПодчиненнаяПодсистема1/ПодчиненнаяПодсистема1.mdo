@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Subsystem xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="54b9c0cf-2439-476d-885b-5a34c92110ad">
+  <name>ПодчиненнаяПодсистема1</name>
+  <synonym>
+    <key>ru</key>
+    <value>Подчиненная подсистема1</value>
+  </synonym>
+  <includeHelpInContents>true</includeHelpInContents>
+  <includeInCommandInterface>true</includeInCommandInterface>
+  <content>Enum.Перечисление1</content>
+  <parentSubsystem>Subsystem.Подсистема1</parentSubsystem>
+</mdclass:Subsystem>

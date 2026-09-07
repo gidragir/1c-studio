@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:DocumentJournal xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="e0084a6a-3aa5-4e19-bb6d-144d9d749ca0">
+  <producedTypes>
+    <selectionType typeId="c92e1235-baa9-4b4d-9ca1-7c335ba2d5ba" valueTypeId="4cecc9af-75ed-4d88-a7ae-3995331760a7"/>
+    <listType typeId="fa2e6cc0-79c4-4051-8115-da6745a9c237" valueTypeId="a4ff9e21-b467-456d-956a-132a21949263"/>
+    <managerType typeId="cb776978-f28a-4d08-9c71-d4e85b573ba8" valueTypeId="18fb48e6-a8d3-4a01-8dea-359ea9b51a00"/>
+  </producedTypes>
+  <name>ЖурналДокументов1</name>
+  <useStandardCommands>true</useStandardCommands>
+  <registeredDocuments>Document.Документ1</registeredDocuments>
+</mdclass:DocumentJournal>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Enum xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="d776bb9f-2df3-4891-973f-b33664c90e6d">
+  <producedTypes>
+    <refType typeId="a9359559-ab17-4c59-91be-596c0792caf7" valueTypeId="cd89feef-638b-4278-83c3-225c3c9c550a"/>
+    <listType typeId="4db933e7-3bc4-48d2-9d60-da8e00207a29" valueTypeId="a8177f0c-6491-4d82-8c62-4a8721a83f4c"/>
+    <managerType typeId="bead4682-72b3-4c46-aac4-b9194cf04f95" valueTypeId="f8a3e6a7-df84-4d0c-9655-7992938b75f0"/>
+  </producedTypes>
+  <name>Перечисление1</name>
+  <useStandardCommands>true</useStandardCommands>
+  <quickChoice>true</quickChoice>
+  <choiceMode>BothWays</choiceMode>
+  <defaultListForm>Enum.Перечисление1.Form.ФормаСписка</defaultListForm>
+  <enumValues uuid="309cef4b-2e9f-49e5-beed-d1b4dd0ef064">
+    <name>ЗначениеПеречисления1</name>
+  </enumValues>
+  <forms uuid="0a4ffe9f-da36-441c-b978-57630f3d93d8">
+    <name>ФормаСписка</name>
+    <synonym>
+      <key>ru</key>
+      <value>Форма списка</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+    <usePurposes>MobileDevice</usePurposes>
+  </forms>
+</mdclass:Enum>

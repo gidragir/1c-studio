@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="1a3a826e-ebe1-4d07-a964-eb1434a64198">
+  <producedTypes>
+    <objectType typeId="e9133e45-e5ae-4966-b51c-f4bc0af2050d" valueTypeId="4def0161-5943-4a62-853b-fa5e3ae71386"/>
+    <refType typeId="cc03a7a2-d353-4332-9dec-0e3f0835b627" valueTypeId="2a502822-15c5-4ef5-bd28-60b6852e6218"/>
+    <selectionType typeId="8e9a5555-84c2-481f-996d-b1cd2b25c21e" valueTypeId="43b4fe85-4927-470a-b767-47652b20bdf1"/>
+    <listType typeId="dc94db3b-f816-46fa-a670-20b75516824b" valueTypeId="7b485e70-d605-4e52-8263-9a732e7ff2b2"/>
+    <managerType typeId="4f980d4c-ed56-42f5-a357-af27d7e7fd9a" valueTypeId="aa668336-c413-4d62-989c-73861052c655"/>
+  </producedTypes>
+  <name>Справочник1</name>
+  <useStandardCommands>true</useStandardCommands>
+  <inputByString>Catalog.Справочник1.StandardAttribute.Description</inputByString>
+  <inputByString>Catalog.Справочник1.StandardAttribute.Code</inputByString>
+  <fullTextSearchOnInputByString>DontUse</fullTextSearchOnInputByString>
+  <createOnInput>Use</createOnInput>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <fullTextSearch>Use</fullTextSearch>
+  <levelCount>2</levelCount>
+  <foldersOnTop>true</foldersOnTop>
+  <codeLength>9</codeLength>
+  <descriptionLength>25</descriptionLength>
+  <codeType>String</codeType>
+  <codeAllowedLength>Variable</codeAllowedLength>
+  <checkUnique>true</checkUnique>
+  <autonumbering>true</autonumbering>
+  <defaultPresentation>AsDescription</defaultPresentation>
+  <editType>InDialog</editType>
+  <choiceMode>BothWays</choiceMode>
+  <defaultObjectForm>Catalog.Справочник1.Form.ФормаЭлемента</defaultObjectForm>
+  <attributes uuid="2702a70b-a5ab-4c90-90c1-f5d9019e3eb1">
+    <name>Реквизит1</name>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>10</length>
+      </stringQualifiers>
+    </type>
+    <multiLine>true</multiLine>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:StringValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <attributes uuid="196745aa-6750-4fee-8068-ebeca8b531e2">
+    <name>Реквизит2</name>
+    <type>
+      <types>ValueStorage</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <linkByType>
+      <field>Catalog.Справочник1.Attribute.Реквизит3</field>
+    </linkByType>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <attributes uuid="60a2a4e1-1cd6-444d-94e4-b79b2a9dbdef">
+    <name>Реквизит3</name>
+    <type>
+      <types>DocumentRef.Документ1</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <tabularSections uuid="641e5ac3-2ec6-425d-bfc8-752241546998">
+    <producedTypes>
+      <objectType typeId="65d0a7a5-bd9f-45a4-b6fc-6db6fee8944a" valueTypeId="5da395bd-0ad4-4bce-a3a7-861bc8490488"/>
+      <rowType typeId="e60cbe11-6a32-4e0d-bcc8-a68d0d8720ff" valueTypeId="0e0633b5-3cc3-468a-b694-e6370c0db5af"/>
+    </producedTypes>
+    <name>ТабличнаяЧасть1</name>
+    <attributes uuid="83ed5672-3fef-4773-9964-f66b9381c29b">
+      <name>Реквизит1</name>
+      <type>
+        <types>String</types>
+        <stringQualifiers>
+          <length>10</length>
+        </stringQualifiers>
+      </type>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+      <dataHistory>Use</dataHistory>
+      <fullTextSearch>Use</fullTextSearch>
+    </attributes>
+  </tabularSections>
+  <forms uuid="079279f1-629c-4b3c-8f35-c8edc2e75c91">
+    <name>ФормаЭлемента</name>
+    <synonym>
+      <key>ru</key>
+      <value>Форма элемента</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+    <usePurposes>MobileDevice</usePurposes>
+  </forms>
+  <templates uuid="3f8eeb08-5ba5-425b-805c-fad0a74475ea">
+    <name>Макет</name>
+    <synonym>
+      <key>ru</key>
+      <value>Макет</value>
+    </synonym>
+  </templates>
+  <commands uuid="f25344fe-6379-4056-8edf-6b6f28bed573">
+    <name>Команда1</name>
+    <group>NavigationPanelImportant</group>
+    <representation>Auto</representation>
+  </commands>
+</mdclass:Catalog>

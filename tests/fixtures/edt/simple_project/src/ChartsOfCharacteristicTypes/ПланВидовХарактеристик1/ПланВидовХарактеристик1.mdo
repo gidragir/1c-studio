@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:ChartOfCharacteristicTypes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="4432d653-1ec8-43c4-ab84-f5128ea5cc0f">
+  <producedTypes>
+    <objectType typeId="e38c4bbb-05df-49b4-aa5e-497ef4748baa" valueTypeId="2e89e74d-77ec-41aa-9af9-956a94c99d16"/>
+    <refType typeId="71f311af-acce-486e-af0b-bc3a71d4d775" valueTypeId="8432f59b-924b-4b88-8060-a7d95d8cdbec"/>
+    <selectionType typeId="f2e10403-22bc-4316-b181-2a4d0bff4a2f" valueTypeId="d120477e-83e0-4671-bee8-06b54d8193bf"/>
+    <listType typeId="d8dd51cb-d90b-4f3e-af3b-ea218268a2af" valueTypeId="d014fa9e-9f72-4381-a010-b31638920a48"/>
+    <managerType typeId="5726523d-1278-46a6-840a-652812781e7d" valueTypeId="965340b6-9377-49ac-bc76-383aaa59bba3"/>
+    <containerType typeId="89b4edad-a331-46c5-9ce4-ba846a8e24be" valueTypeId="05c31c1c-f698-4cf0-a49f-9499f6a90fce"/>
+  </producedTypes>
+  <name>ПланВидовХарактеристик1</name>
+  <useStandardCommands>true</useStandardCommands>
+  <inputByString>ChartOfCharacteristicTypes.ПланВидовХарактеристик1.StandardAttribute.Description</inputByString>
+  <inputByString>ChartOfCharacteristicTypes.ПланВидовХарактеристик1.StandardAttribute.Code</inputByString>
+  <fullTextSearchOnInputByString>DontUse</fullTextSearchOnInputByString>
+  <createOnInput>DontUse</createOnInput>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <fullTextSearch>Use</fullTextSearch>
+  <type>
+    <types>String</types>
+    <stringQualifiers>
+      <length>10</length>
+    </stringQualifiers>
+  </type>
+  <foldersOnTop>true</foldersOnTop>
+  <codeLength>9</codeLength>
+  <codeAllowedLength>Variable</codeAllowedLength>
+  <descriptionLength>25</descriptionLength>
+  <checkUnique>true</checkUnique>
+  <autonumbering>true</autonumbering>
+  <defaultPresentation>AsDescription</defaultPresentation>
+  <editType>InDialog</editType>
+  <choiceMode>BothWays</choiceMode>
+  <attributes uuid="36db1d70-b365-4278-8ccd-74954bdd690c">
+    <name>Реквизит1</name>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>10</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:StringValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <tabularSections uuid="a26def07-1325-48c1-94ce-816a4e830e61">
+    <producedTypes>
+      <objectType typeId="cc278002-82f4-4353-99fd-b7f14f1c2749" valueTypeId="ea089023-9ce8-462f-81ee-b3bd8aa1c383"/>
+      <rowType typeId="7dcf8ff1-eb00-476d-99e1-7e19caf3448e" valueTypeId="3dbaaefe-a264-48b7-9ebb-6317c66ff150"/>
+    </producedTypes>
+    <name>ТабличнаяЧасть1</name>
+    <attributes uuid="be42833f-1910-419f-9114-35d1a4bbf231">
+      <name>Реквизит1</name>
+      <type>
+        <types>String</types>
+        <stringQualifiers>
+          <length>10</length>
+        </stringQualifiers>
+      </type>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+      <dataHistory>Use</dataHistory>
+      <fullTextSearch>Use</fullTextSearch>
+    </attributes>
+  </tabularSections>
+</mdclass:ChartOfCharacteristicTypes>
