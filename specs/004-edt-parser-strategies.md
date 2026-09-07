@@ -226,7 +226,7 @@ impl EdtStrategy {
 
 ## 5. Чек-лист реализации TDD (TDD Implementation Steps)
 
-- [x] **Шаг 1 (Фикстуры):** Создание минимального тестового проекта EDT в `tests/fixtures/edt/simple_project/` (`Configuration.mdo`, каталог `Catalogs/Товары`, форма `Форма.form`, права `Rights.rights`). Выгружен и перенесён из рабочей конфигурации 1C:EDT.
+- [x] **Шаг 1 (Фикстуры):** Создание минимального тестового проекта EDT в `tests/fixtures/edt/simple_project/` (`Configuration.mdo`, каталог `Catalogs/Товары`, форма `Форма.form`, права `Rights.rights`). Успешно выгружен из базы через `vrunner decompile --current` и сконвертирован в формат EDT через `1cedtcli` (сформировано 25 файлов фикстур).
 - [ ] **Шаг 2 (RED):** Написание падающих тестов `TEST-EDT-01` .. `TEST-EDT-10` в `server/tests/edt_parser_test.rs`.
 - [ ] **Шаг 3 (GREEN - FS):** Расширение фильтра расширений в `server/src/fs/mod.rs` (добавление `.form` и `.rights`).
 - [ ] **Шаг 4 (GREEN - Core):** Реализация DTO в `server/src/parser/edt/mod.rs`, трейта `EdtParserStrategy` и `EdtStrategy` в `strategy.rs`.
