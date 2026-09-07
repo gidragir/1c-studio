@@ -62,7 +62,7 @@ export function resolveServerBinary(context: vscode.ExtensionContext): string | 
 }
 
 export async function activate(context: vscode.ExtensionContext) {
-  const rawOutputChannel = vscode.window.createOutputChannel('1C-Studio');
+  const rawOutputChannel = vscode.window.createOutputChannel('1C-Studio', { log: true });
   const outputChannel = new FilteredOutputChannel(rawOutputChannel);
   context.subscriptions.push(rawOutputChannel);
   outputChannel.appendLine('Activating 1C-Studio extension...');
@@ -126,7 +126,7 @@ export async function activate(context: vscode.ExtensionContext) {
         synchronize: {
           fileEvents: vscode.workspace.createFileSystemWatcher('**/*.{bsl,os,xml,mdo}'),
         },
-        outputChannel: opts.outputChannel as unknown as vscode.LogOutputChannel,
+        outputChannel: opts.outputChannel as vscode.LogOutputChannel,
       };
 
       return new LanguageClient(

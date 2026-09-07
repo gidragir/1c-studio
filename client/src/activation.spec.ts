@@ -3,10 +3,28 @@ import * as path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 describe('1C-Studio Client Configuration', () => {
-  it('should validate BSL language identifiers', () => {
-    const supportedLanguages = ['bsl', 'os'];
-    expect(supportedLanguages).toContain('bsl');
-    expect(supportedLanguages).toContain('os');
+  it('should validate BSL language identifiers and contributes.languages in package.json', () => {
+    const pkgPath = path.resolve(__dirname, '../package.json');
+    const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
+
+    const contributedLanguages: string[] = (pkg.contributes.languages || []).map(
+      (lang: { id: string }) => lang.id
+    );
+
+    // Both bsl and os must be registered as valid VS Code languages
+    expect(contributedLanguages).toContain('bsl');
+    expect(contributedLanguages).toContain('os');
+
+    // All snippet languages in contributes.snippets must be valid registered languages
+    const snippetLanguages: string[] = (pkg.contributes.snippets || []).map(
+      (snip: { language: string }) => snip.language
+    );
+    for (const snippetLang of snippetLanguages) {
+      expect(
+        contributedLanguages,
+        `Snippet references unknown language '${snippetLang}' not found in contributes.languages`
+      ).toContain(snippetLang);
+    }
   });
 
   it('should validate extension command names', () => {

@@ -27,7 +27,17 @@
           "bsl"
         ],
         "extensions": [
-          ".bsl",
+          ".bsl"
+        ],
+        "configuration": "./syntaxes/bsl-language-configuration.json"
+      },
+      {
+        "id": "os",
+        "aliases": [
+          "OneScript",
+          "os"
+        ],
+        "extensions": [
           ".os"
         ],
         "configuration": "./syntaxes/bsl-language-configuration.json"
@@ -50,6 +60,11 @@
     "grammars": [
       {
         "language": "bsl",
+        "scopeName": "source.bsl",
+        "path": "./syntaxes/bsl.tmLanguage.json"
+      },
+      {
+        "language": "os",
         "scopeName": "source.bsl",
         "path": "./syntaxes/bsl.tmLanguage.json"
       },

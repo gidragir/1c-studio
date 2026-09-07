@@ -11,14 +11,86 @@ const IGNORED_LOG_PATTERNS: RegExp[] = [
 ];
 
 /**
- * Обёртка над vscode.OutputChannel, фильтрующая шумные предупреждения
+ * Обёртка над vscode.LogOutputChannel / vscode.OutputChannel, фильтрующая шумные предупреждения
  * стороннего рантайма JVM и ANTLR (например, Unsafe и ошибки токенизации BOM).
  */
-export class FilteredOutputChannel implements vscode.OutputChannel {
-  constructor(private readonly target: vscode.OutputChannel) {}
+export class FilteredOutputChannel implements vscode.LogOutputChannel {
+  public readonly onDidChangeLogLevel: vscode.Event<vscode.LogLevel>;
+
+  constructor(private readonly target: vscode.LogOutputChannel | vscode.OutputChannel) {
+    this.onDidChangeLogLevel = (
+      target && 'onDidChangeLogLevel' in target && typeof target.onDidChangeLogLevel === 'function'
+        ? target.onDidChangeLogLevel.bind(target)
+        : () => ({ dispose: () => {} })
+    ) as vscode.Event<vscode.LogLevel>;
+  }
 
   public get name(): string {
     return this.target.name;
+  }
+
+  public get logLevel(): vscode.LogLevel {
+    if (this.target && 'logLevel' in this.target) {
+      return this.target.logLevel;
+    }
+    // Default to Info if target is standard OutputChannel
+    return 2 as vscode.LogLevel;
+  }
+
+  public trace(message: string, ...args: unknown[]): void {
+    if (this.shouldFilter(message)) {
+      return;
+    }
+    if ('trace' in this.target) {
+      this.target.trace(message, ...args);
+    } else {
+      this.target.appendLine(`[Trace] ${message}`);
+    }
+  }
+
+  public debug(message: string, ...args: unknown[]): void {
+    if (this.shouldFilter(message)) {
+      return;
+    }
+    if ('debug' in this.target) {
+      this.target.debug(message, ...args);
+    } else {
+      this.target.appendLine(`[Debug] ${message}`);
+    }
+  }
+
+  public info(message: string, ...args: unknown[]): void {
+    if (this.shouldFilter(message)) {
+      return;
+    }
+    if ('info' in this.target) {
+      this.target.info(message, ...args);
+    } else {
+      this.target.appendLine(`[Info] ${message}`);
+    }
+  }
+
+  public warn(message: string, ...args: unknown[]): void {
+    if (this.shouldFilter(message)) {
+      return;
+    }
+    if ('warn' in this.target) {
+      this.target.warn(message, ...args);
+    } else {
+      this.target.appendLine(`[Warn] ${message}`);
+    }
+  }
+
+  public error(error: string | Error, ...args: unknown[]): void {
+    const message = error instanceof Error ? error.message : error;
+    if (this.shouldFilter(message)) {
+      return;
+    }
+    if ('error' in this.target) {
+      this.target.error(error, ...args);
+    } else {
+      this.target.appendLine(`[Error] ${message}`);
+    }
   }
 
   public append(value: string): void {
@@ -65,3 +137,4 @@ export class FilteredOutputChannel implements vscode.OutputChannel {
     return IGNORED_LOG_PATTERNS.some((pattern) => pattern.test(message));
   }
 }
+

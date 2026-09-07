@@ -97,4 +97,49 @@ describe('FilteredOutputChannel', () => {
 
     expect(filtered.name).toBe('Test Channel');
   });
+
+  it('supports LogOutputChannel methods: info, warn, error, debug, trace with filtering', () => {
+    const errorFn = vi.fn();
+    const warnFn = vi.fn();
+    const infoFn = vi.fn();
+    const debugFn = vi.fn();
+    const traceFn = vi.fn();
+
+    const mockLogChannel: vscode.LogOutputChannel = {
+      name: 'Log Channel',
+      logLevel: 2 as vscode.LogLevel,
+      onDidChangeLogLevel: vi.fn(),
+      trace: traceFn,
+      debug: debugFn,
+      info: infoFn,
+      warn: warnFn,
+      error: errorFn,
+      append: vi.fn(),
+      appendLine: vi.fn(),
+      replace: vi.fn(),
+      clear: vi.fn(),
+      show: vi.fn(),
+      hide: vi.fn(),
+      dispose: vi.fn(),
+    };
+
+    const filtered = new FilteredOutputChannel(mockLogChannel);
+
+    filtered.info('Standard info message');
+    expect(infoFn).toHaveBeenCalledWith('Standard info message');
+
+    filtered.error('Real error happened');
+    expect(errorFn).toHaveBeenCalledWith('Real error happened');
+
+    filtered.error(new Error('Real error object'));
+    expect(errorFn).toHaveBeenCalledWith(expect.any(Error));
+
+    // Filtered noise
+    filtered.warn('WARNING: A terminally deprecated method in sun.misc.Unsafe has been called');
+    expect(warnFn).not.toHaveBeenCalled();
+
+    filtered.error(new Error("line 1:0 token recognition error at: '?'"));
+    expect(errorFn).toHaveBeenCalledTimes(2); // Only the 2 real errors, not the filtered one
+  });
 });
+

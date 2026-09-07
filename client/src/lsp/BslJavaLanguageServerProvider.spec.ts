@@ -1,5 +1,6 @@
 import * as path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
+import type * as vscode from 'vscode';
 import {
   BslJavaLanguageServerProvider,
   type ILanguageClientLike,
@@ -232,5 +233,53 @@ describe('BslJavaLanguageServerProvider', () => {
 
     const args = provider.getConfigurationArgs();
     expect(args).toEqual(['--configuration', localConfigPath]);
+  });
+
+  it('passes LogOutputChannel to createLanguageClient without missing method errors', async () => {
+    let capturedOptions: unknown;
+    const mockLocator = {
+      findJavaExecutable: vi.fn().mockReturnValue(null),
+    };
+    const mockDownloader = {
+      storagePath: 'C:\\storage',
+      getServerExecutablePath: vi.fn().mockResolvedValue('C:\\storage\\bsl.exe'),
+    };
+    const mockLogOutputChannel = {
+      name: '1C-Studio',
+      info: vi.fn(),
+      error: vi.fn(),
+      warn: vi.fn(),
+      debug: vi.fn(),
+      trace: vi.fn(),
+      append: vi.fn(),
+      appendLine: vi.fn(),
+      replace: vi.fn(),
+      clear: vi.fn(),
+      show: vi.fn(),
+      hide: vi.fn(),
+      dispose: vi.fn(),
+    };
+
+    const provider = new BslJavaLanguageServerProvider({
+      settings: defaultSettings,
+      javaLocator: mockLocator as unknown as JavaRuntimeLocator,
+      downloader: mockDownloader as unknown as BslServerDownloader,
+      storagePath: 'C:\\storage',
+      outputChannel: mockLogOutputChannel as unknown as vscode.OutputChannel,
+      createLanguageClient: (opts) => {
+        capturedOptions = opts;
+        // LanguageClient calls this.outputChannel.error internally during runtime
+        const clientOutput = opts.outputChannel as { error?: (msg: string) => void };
+        expect(typeof clientOutput?.error).toBe('function');
+        return {
+          start: vi.fn().mockResolvedValue(undefined),
+          stop: vi.fn().mockResolvedValue(undefined),
+        };
+      },
+    });
+
+    const res = await provider.start();
+    expect(res.ok).toBe(true);
+    expect(capturedOptions).toBeDefined();
   });
 });
