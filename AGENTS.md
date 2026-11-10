@@ -119,6 +119,8 @@
 - [specs/001-initial-lsp-setup.md](file:///d:/personal/1c-studio/specs/001-initial-lsp-setup.md) — Спецификация первоначальной интеграции LSP и взаимодействия клиент-сервер.
 - [specs/002-all-in-one-architecture.md](file:///d:/personal/1c-studio/specs/002-all-in-one-architecture.md) — Спецификация Zero-Config архитектуры (автозагрузка, JVM locator, отказоустойчивость).
 - [specs/003-bsl-language-support.md](file:///d:/personal/1c-studio/specs/003-bsl-language-support.md) — Спецификация поддержки синтаксиса BSL, языка запросов 1С и сниппетов.
+- [specs/004-edt-parser-strategies.md](file:///d:/personal/1c-studio/specs/004-edt-parser-strategies.md) — Спецификация прямого парсера EDT (Фабрика и Стратегии для `.mdo`, `.form`, `.rights`).
+- [specs/005-configuration-tree-and-object-editor.md](file:///d:/personal/1c-studio/specs/005-configuration-tree-and-object-editor.md) — Спецификация дерева конфигурации и схемно-управляемого окна объекта с редактированием справочников (см. [docs/adr/0002](file:///d:/personal/1c-studio/docs/adr/0002-schema-driven-metadata-editing.md)).
 
 ### 2.5. Правила, навыки и сценарии агентов ([.agents/](file:///d:/personal/1c-studio/.agents))
 База знаний и инструкций для автономных ИИ-ассистентов Antigravity.
