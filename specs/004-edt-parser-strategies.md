@@ -6,6 +6,7 @@
 > **Связанный ADR:** [docs/adr/0001-edt-direct-mdo-parsing-and-config-strategy.md](file:///d:/personal/1c-studio/docs/adr/0001-edt-direct-mdo-parsing-and-config-strategy.md)  
 > **Методология:** SDD + TDD  
 > **Стек:** Rust (quick-xml, rayon, tokio, serde, proptest), TypeScript (VS Code Extension)  
+> **Примечание (2026-11-10):** фабрика и MDO-стратегии реализуются в рамках [spec 005](file:///d:/personal/1c-studio/specs/005-configuration-tree-and-object-editor.md) (там же заменяются DTO `MetadataItem`/`ConfigurationMetadataTree`); `FormStrategy`, `RightsStrategy` и тесты `TEST-EDT-05/06` отложены до спецификаций конструктора форм и прав.  
 
 ---
 
